@@ -532,6 +532,9 @@ test.describe('axe: pages and overlays', () => {
 
     await page.goto('/workshop/collection/no-such-file');
     await expect(
+      page.getByRole('heading', { level: 1, name: 'Collection not found' }).and(onScreen(page)),
+    ).toBeVisible();
+    await expect(
       page.getByText('This collection is no longer on this device.').and(onScreen(page)),
     ).toBeVisible();
     await animationsSettled(page);

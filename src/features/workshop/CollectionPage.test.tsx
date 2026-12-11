@@ -991,6 +991,9 @@ describe('a collection page', () => {
       () => expect(document.title).toBe('Collection not found · Workshop · Cast Guidance'),
       { timeout: WAIT },
     );
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Collection not found' }),
+    ).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Back to the Workshop' }).getAttribute('href')).toBe(
       '/workshop?shelf=collections',
     );
@@ -1018,6 +1021,9 @@ describe('a collection page', () => {
         () => expect(document.title).toBe('Collection unreadable · Workshop · Cast Guidance'),
         { timeout: WAIT },
       );
+      expect(
+        screen.getByRole('heading', { level: 1, name: 'Collection unreadable' }),
+      ).toBeTruthy();
       fireEvent.click(screen.getByRole('button', { name: 'Delete it' }));
       const ask = await screen.findByRole(
         'dialog',

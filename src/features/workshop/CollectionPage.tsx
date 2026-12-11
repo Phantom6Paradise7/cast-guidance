@@ -1553,6 +1553,7 @@ function Missing({
   usePageTitle(title, 'Workshop');
   return (
     <Frame>
+      <h1 className="font-display text-title-page break-words">{title}</h1>
       <p className={NOTE}>{text}</p>
       {onDelete !== undefined && (
         <Button variant="outline" className="self-start text-danger" onClick={onDelete}>
